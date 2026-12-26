@@ -138,6 +138,7 @@ fn build_menu(s: &App) -> Menu {
 
     sort_menu(s)
         .submenu_value("navv:groupBy", t!("navigation.setting.groupBy.title"), eff_group.label(), group_by)
+        .item(Item::new("navv:toggle:subagents", t!("navigation.setting.subagents.title")).checked(nav.subagents).keep_open())
         .submenu("navv:row", t!("rune.navigation.view.row"), row_menu(s))
         .submenu("navv:actions", t!("rune.navigation.view.actions"), actions_menu(s, false))
 }
@@ -184,6 +185,7 @@ fn handle_pick(s: &mut App, picked: &str, tx: &mut Tx) {
         "toggle:project" => s.change_settings(|x| x.new_navigation.show_project = !x.new_navigation.show_project),
         "toggle:server" => s.change_settings(|x| x.new_navigation.show_server = !x.new_navigation.show_server),
         "toggle:count" => s.change_settings(|x| x.new_navigation.show_count = !x.new_navigation.show_count),
+        "toggle:subagents" => s.change_settings(|x| x.new_navigation.subagents = !x.new_navigation.subagents),
         _ => {}
     }
 }

@@ -126,7 +126,7 @@ pub struct NavigationSettings {
     pub show_count: bool,
     pub row_actions: Vec<RowAction>,
     pub hide_action: HideAction,
-    /// Always off: the menu doesn't offer subagents, so a saved value is ignored.
+    /// Nest subagent sessions under their parent in the session list.
     pub subagents: bool,
     /// Archived sessions and the running shelf are always off: the menu doesn't offer them.
     pub archived: bool,
@@ -253,7 +253,7 @@ impl NavigationSettings {
             row_layout: RowLayout::from_json(&v["rowLayout"]),
             row_actions: actions,
             hide_action: HideAction::parse(v["hideAction"].as_str()),
-            subagents: false,
+            subagents: v["subagents"].as_bool().unwrap_or(d.subagents),
             archived: false,
             running_at_bottom: false,
         }
