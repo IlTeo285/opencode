@@ -262,7 +262,13 @@ impl session_view::TimelineHost for App {
         state::composer_rim_card(self)
     }
     fn content_width(&self) -> f32 {
-        narrow::content_width(self).unwrap_or_else(|| self.settings.timeline_width.width().content())
+        narrow::content_width(self).unwrap_or_else(|| match self.settings.timeline_width.width() {
+            Some(width) => width.content(),
+            None => {
+                let window = self.kernel.slots.untracked(&crate::panels::SIDE).laid_w.get();
+                (self.timeline_width_cap(window) - session_view::style::sides()).max(1.0)
+            }
+        })
     }
     fn timeline_frame(&self) -> Option<&'static str> {
         Some("session")

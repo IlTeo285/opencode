@@ -32,6 +32,17 @@ use stamps::{fork_origin_stamp, running_shells_stamp, subagent_children_stamp, t
 // ---------------------------------------------------------------------------------------------
 // Session
 
+/// Full timeline width follows the window, so measures it before anything reads the column.
+pub(super) fn measure_full_width(s: &App, cx: &Cx<App>) {
+    if s.settings.timeline_width.width().is_some() {
+        return;
+    }
+    let measured = cx.layout_with("window-main", |r| r[2]).or_else(|| cx.layout_with("zoom", |r| r[2]));
+    if let Some(w) = measured.filter(|w| w.is_finite() && *w > 0.0) {
+        s.kernel.slots.untracked(&crate::panels::SIDE).laid_w.set(w);
+    }
+}
+
 pub(crate) fn session_page(s: &App, p: &Pal, id: &str) -> El {
     // A session its server can't give: what Desktop's route shows instead (`session_state`).
     if let Some(panel) = crate::session_state::panel(s, p, id) {

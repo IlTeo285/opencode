@@ -120,15 +120,17 @@ choice! {
 
 choice! {
     /// The timeline's column (`general.timelineWidth`).
-    TimelineWidth { Focused => "focused", "settings.timeline.row.width.focused", Comfortable => "comfortable", "settings.timeline.row.width.comfortable", Wide => "wide", "settings.timeline.row.width.wide" } default Comfortable
+    TimelineWidth { Focused => "focused", "settings.timeline.row.width.focused", Comfortable => "comfortable", "settings.timeline.row.width.comfortable", Wide => "wide", "settings.timeline.row.width.wide", Full => "full", "rune.settings.timeline.row.width.full" } default Comfortable
 }
 
 impl TimelineWidth {
-    pub fn width(self) -> opencode_ui::style::Width {
+    /// The fixed column, or `None` for Full, which fills the chat panel.
+    pub fn width(self) -> Option<opencode_ui::style::Width> {
         match self {
-            TimelineWidth::Focused => opencode_ui::style::Width::Focused,
-            TimelineWidth::Comfortable => opencode_ui::style::Width::Comfortable,
-            TimelineWidth::Wide => opencode_ui::style::Width::Wide,
+            TimelineWidth::Focused => Some(opencode_ui::style::Width::Focused),
+            TimelineWidth::Comfortable => Some(opencode_ui::style::Width::Comfortable),
+            TimelineWidth::Wide => Some(opencode_ui::style::Width::Wide),
+            TimelineWidth::Full => None,
         }
     }
 }

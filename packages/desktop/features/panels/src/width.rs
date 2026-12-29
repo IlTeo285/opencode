@@ -375,14 +375,29 @@ pub fn target_timeline_width(host: &dyn PanelsHost, zoomed_w: f32) -> Option<f32
     if resizing_w || !(host.sidebar_flying() || side.is_side_flying()) {
         return None;
     }
+    let target = timeline_width(host, zoomed_w);
+    (target > 0.0).then_some(target)
+}
+
+/// Settled outer width of `"timeline-area"` for a non-narrow window `zoomed_w` wide.
+pub fn timeline_width(host: &dyn PanelsHost, zoomed_w: f32) -> f32 {
     let on_session = host.active_session_id().is_some() && !host.settings_open();
     let slot_w = if on_session && side_open(host) {
         side_slot_width(side_width(host, zoomed_w))
     } else {
         0.0
     };
-    let target = (zoomed_w - host.sidebar_shown_w() - slot_w - ROW_INSET * 2.0).max(0.0);
-    (target > 0.0).then_some(target)
+    (zoomed_w - host.sidebar_shown_w() - slot_w - ROW_INSET * 2.0).max(0.0)
+}
+
+/// The widest `"timeline-area"` gets without a rebuild, for a column that fills it. A divider
+/// drag resizes the panel live, so it takes the whole row and the panel's own edges bound it.
+pub fn timeline_width_cap(host: &dyn PanelsHost, zoomed_w: f32) -> f32 {
+    if host.side().chat_resize.dragging() || host.sidebar_resizing() {
+        (zoomed_w - ROW_INSET * 2.0).max(0.0)
+    } else {
+        timeline_width(host, zoomed_w)
+    }
 }
 
 /// The widest a drag takes the chat panel (`panel.max`).

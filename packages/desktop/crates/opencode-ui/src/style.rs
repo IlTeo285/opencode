@@ -80,8 +80,12 @@ pub fn bubble_headings() -> [TextStyle; 4] {
     }
 }
 
-/// Maximum user prompt bubble width (520 pt in readability mode to keep ~70 CPL).
+/// Maximum user prompt bubble width (520 pt in readability mode to keep ~70 CPL). At Full
+/// timeline width only the bubble's 82% share of the column limits it.
 pub fn bubble_max() -> f32 {
+    if crate::readability::full_width() {
+        return content_w() * 0.82;
+    }
     if crate::readability::active() { 520.0 } else { BUBBLE_MAX }
 }
 pub const CODE: TextStyle = TextStyle::new(13.0, 440.0).mono().lh(20.0);
@@ -532,7 +536,7 @@ pub fn markdown_style(p: &Pal, color: Color, width: f32) -> MarkdownStyle {
         .syntax_theme(p.syntax.syntax(rune_kit::syntax::SyntaxTheme::from_kit(k), p.diff_add, p.diff_del));
     if readable {
         md.strong_weight(600.0)
-            .prose_width(width.min(560.0))
+            .prose_width(crate::readability::prose_measure(width))
             .table_font(TextStyle::new(13.5, readable_weight(p.dark)).lh(20.5).tracking(0.03).features("'cv05' 1"))
     } else {
         md

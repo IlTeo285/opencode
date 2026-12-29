@@ -705,6 +705,7 @@ impl App {
         pub fn side_wide(&self) -> bool = width;
         pub fn chat_width(&self, zoomed_w: f32) -> f32 = width;
         pub fn side_width(&self, zoomed_w: f32) -> f32 = width;
+        pub fn timeline_width_cap(&self, zoomed_w: f32) -> f32 = width;
         pub fn chat_width_max(&self, zoomed_w: f32) -> f32 = width;
         pub fn split_ratio(&self) -> f32 = width;
         pub fn bottom_height(&self) -> f32 = width;

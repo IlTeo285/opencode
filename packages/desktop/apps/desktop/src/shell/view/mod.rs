@@ -191,6 +191,7 @@ pub fn app(s: &App, cx: &mut Cx<App>) -> El {
         chrome::set_top_slot_h(h.round().max(0.0));
     }
     session_view::style::set_narrow(narrow);
+    session::measure_full_width(s, cx);
     // Timeline width sets the session column for everything this frame builds.
     session_view::style::set_content_w(session_view::TimelineHost::content_width(s));
     // The caption buttons line up with the titlebar row at every zoom; on macOS the traffic

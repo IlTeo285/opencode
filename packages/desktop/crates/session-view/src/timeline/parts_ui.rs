@@ -554,8 +554,6 @@ pub(super) fn build_reply_meta(
     items
 }
 
-/// Matches `opencode_ui::style::markdown_style`'s High-readability prose measure cap.
-const READABLE_PROSE_W: f32 = 560.0;
 
 /// Maximum trailing-gutter breakout allowed before `TableBleed::EndFirst` centers a table.
 const AUTO_END_BLEED_CAP: f32 = 424.0;
@@ -579,7 +577,7 @@ pub(super) fn bleed_style_for(
     if avail_w <= col_w || !can_bleed(p, tw, col_w) {
         return None;
     }
-    let measure = if p.readable { col_w.min(READABLE_PROSE_W) } else { col_w };
+    let measure = if p.readable { opencode_ui::readability::prose_measure(col_w) } else { col_w };
     let centered = |cap: f32, bleed: rune_kit::TableBleed| {
         let bleed_w = avail_w.min(cap);
         let mut style = markdown_style(p, p.text, bleed_w)

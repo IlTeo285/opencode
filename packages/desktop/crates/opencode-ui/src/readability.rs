@@ -123,6 +123,8 @@ thread_local! {
     static ACTIVE: Cell<bool> = const { Cell::new(false) };
     /// Whether the active text renderer dilates light stems (e.g. `FontSmoothing::On` / `Windfoil`).
     static DILATED: Cell<bool> = const { Cell::new(false) };
+    /// Whether the timeline fills its panel (Settings > Timeline width > Full).
+    static FULL_WIDTH: Cell<bool> = const { Cell::new(false) };
     static DEFAULT_LOOK: Cell<LookSource> = const { Cell::new(LookSource::Knobs(TableLook::ConsoleV2)) };
     static LOOK: Cell<LookSource> = const { Cell::new(LookSource::Knobs(TableLook::ConsoleV2)) };
     static TABLE_WIDTH: Cell<TableWidth> = const { Cell::new(TableWidth::BleedSymmetric) };
@@ -136,6 +138,21 @@ thread_local! {
 pub fn set_frame(active: bool, dilated: bool) {
     ACTIVE.set(active);
     DILATED.set(dilated);
+}
+
+/// Pushes whether this frame's timeline fills its panel, before view and row building.
+pub fn set_full_width(on: bool) {
+    FULL_WIDTH.set(on);
+}
+
+/// Whether the timeline fills its panel on this frame.
+pub fn full_width() -> bool {
+    FULL_WIDTH.get()
+}
+
+/// High-readability prose measure within a `col_w` column: 560 pt, uncapped at Full width.
+pub fn prose_measure(col_w: f32) -> f32 {
+    if FULL_WIDTH.get() { col_w } else { col_w.min(560.0) }
 }
 
 /// Pushes this frame's live ⌥⇧⌘K `Tables` knob values before view and row building.
@@ -226,4 +243,5 @@ pub fn stamp() -> u16 {
         | ((TABLE_FADE.get() as u16) << 8)
         | (u16::from(USER_MARKDOWN.get()) << 10)
         | ((TABLE_COLUMNS.get() as u16) << 11)
+        | (u16::from(FULL_WIDTH.get()) << 13)
 }

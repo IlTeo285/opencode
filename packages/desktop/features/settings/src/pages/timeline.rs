@@ -78,7 +78,7 @@ pub(crate) const PREFERENCES: &[PreferenceRow] = &[
         |x, id| x.timeline_width = TimelineWidth::parse(Some(id)),
     )
     .section(TIMELINE)
-    .keywords("column line length measure narrow focused comfortable wide readability"),
+    .keywords("column line length measure narrow focused comfortable wide full readability"),
     PreferenceRow::choice::<BackgroundActivity>(
         PreferencePage::General,
         PreferenceKey::new("settings-background-activity", "settings-background-activity-select"),

@@ -215,6 +215,7 @@
   "rune.settings.project.saveFailed": "Impossibile salvare il progetto.",
   "rune.settings.server.copyAddress": "Copia indirizzo",
   "rune.settings.server.local": "Server locale",
+  "rune.settings.timeline.row.width.full": "Intera",
   "rune.settings.workspaces.active": "Attivo",
   "rune.status.filePickerFailed": "Impossibile aprire la selezione file",
   "rune.status.folderPickerFailed": "Impossibile aprire la selezione cartelle",
